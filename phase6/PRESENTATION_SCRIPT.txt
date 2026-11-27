@@ -1,0 +1,200 @@
+================================================================================
+CL-ANM VIDEO PRESENTATION SCRIPT (HUMANIZED, PLAIN-ENGLISH, ~5 MIN, 50/50 SPLIT)
+================================================================================
+IMPORTANT RULES:
+  - ONLY read the lines under  >>> SPEAK — HASEEB  and  >>> SPEAK — ISSA.
+  - NEVER read the [SCREEN] or [HIGHLIGHT] lines aloud — those are just cues
+    for what to click and highlight on your screen while you talk!
+
+Setup before recording:
+  1. Open phase6/presentation_slides.html in Chrome/Edge (press F11 fullscreen).
+  2. Open VS Code in the background with these 4 tabs ready:
+       - src/verifier.py
+       - simeval/controllers.py
+       - simeval_mn/run_mn.py
+       - src/eval_slm_offline.py
+  3. Keep VS Code terminal ready with: python phase6/run_live_demo.py
+================================================================================
+
+
+--------------------------------------------------------------------------------
+[0:00 - 0:25] SLIDE 1: WELCOME & INTRO
+[SCREEN: Show Slide 1 in fullscreen]
+--------------------------------------------------------------------------------
+>>> SPEAK — HASEEB:
+"Assalamu Alaikum and hello everyone! I'm Abdul Haseeb Siddiqui, and alongside
+my teammate Issa Sultan, we're excited to share our research project from
+FAST-NUCES Islamabad. We built an AI system called CL-ANM that automatically
+detects, diagnoses, and safely fixes computer network outages—without needing
+a human engineer to step in."
+
+>>> SPEAK — ISSA:
+"Hi everyone, I'm Issa Sultan. Over the next few minutes, we'll show you why
+current AI network tools can actually be risky, how our system makes them safe,
+a live demo of it working in real time, and the results we got."
+
+
+--------------------------------------------------------------------------------
+[0:25 - 1:10] SLIDE 2: THE PROBLEM (IN PLAIN ENGLISH)
+[SCREEN: Press -> to Slide 2]
+--------------------------------------------------------------------------------
+>>> SPEAK — HASEEB:
+"Think about what happens when a major network goes down—maybe a cable breaks,
+a cyberattack floods the network with fake traffic, or someone makes a routing
+mistake. Normally, engineers scramble to fix it manually. People have tried
+using AI to automate this, but there's a big catch.
+First, if you let a language model—like a smaller, local version of ChatGPT—
+control a network directly, it sometimes makes things up. It might try to send
+commands to a router that doesn't even exist, causing invalid commands over 8%
+of the time.
+On the other hand, fast trial-and-error AI agents react quickly, in under 10
+seconds, but they act blindly with zero safety checks—and when they face a new
+kind of failure they haven't seen before, their success rate drops sharply.
+So the big question we wanted to solve was: how do we get the smart reasoning
+of AI without ever letting a bad command break the live network?"
+
+
+--------------------------------------------------------------------------------
+[1:10 - 1:45] SLIDE 3: OUR GOALS & HOW WE TESTED IT
+[SCREEN: Press -> to Slide 3]
+--------------------------------------------------------------------------------
+>>> SPEAK — HASEEB:
+"To answer that, we set four clear goals. First, design a self-healing network
+controller that double-checks every single AI decision before running it.
+Second, stress-test it thoroughly across nearly 4,000 simulated outages on
+three different network sizes—from a small office setup up to a 20-switch data
+center. Third, throw 1,440 brand-new, unseen disaster scenarios at it to see
+how well it adapts. And finally, test it on realistic virtual switches and real
+local GPU hardware to make sure it works outside of pure simulation."
+
+
+--------------------------------------------------------------------------------
+[1:45 - 2:35] SLIDE 4: HOW OUR SYSTEM WORKS (6 SIMPLE STEPS)
+[SCREEN: Press -> to Slide 4; move cursor across Stages 1 to 6 as you talk]
+--------------------------------------------------------------------------------
+>>> SPEAK — HASEEB:
+"Here's how our system works, step by step.
+First, it watches the network's vital signs every second—just like a heart
+monitor—looking for sudden drops in speed or spikes in traffic.
+When a real problem sticks around for two seconds, our local AI brain steps in
+to figure out what went wrong and drafts a structured repair plan. If the AI
+isn't confident or the fix looks risky, it actually pauses for a quick internal
+debate among four specialist viewpoints—including security and safety—before
+moving forward.
+Next, if traffic needs to be rerouted around a broken cable, a smart routing
+engine looks at the whole network map and picks the best backup path.
+Now, here is the most important part—our three-step safety gate. Before
+anything touches the real network: Step 1 checks that the command is valid and
+the target device actually exists. Step 2 makes sure it won't create traffic
+loops or disconnect users. And Step 3 tests the fix on a virtual copy of the
+network first to prove it will actually improve performance.
+Finally, once applied, we watch the network for 10 seconds—if things don't
+improve, we automatically undo the change and fall back to safe backup rules.
+Now I'll hand it over to Issa to show you the system in action."
+
+
+--------------------------------------------------------------------------------
+[2:35 - 3:55] SLIDE 5 + LIVE CODE & DEMO (NO FILE NAMES OR LINE NUMBERS SPOKEN!)
+[SCREEN: Press -> to Slide 5, then Alt-Tab to VS Code]
+--------------------------------------------------------------------------------
+>>> SPEAK — ISSA:
+"Thanks, Haseeb! Let me show you how we actually built this and run a live demo."
+
+[SCREEN - DO NOT READ ALOUD: Open src/verifier.py and highlight:
+  - Lines 38-57  (hallucination & fake device checker)
+  - Lines 62-93  (Layer 1 whitelist & Layer 2 loop/blackhole safety checks)
+  - Lines 113-130 (full three-layer verification pipeline)]
+
+>>> SPEAK — ISSA:
+"Right here on screen is our safety inspector. First, it scans every AI plan to
+catch any made-up devices or unsupported commands. Then, right below that, you
+can see the three safety layers chained together—checking the command format,
+verifying no part of the network gets cut off, and running a quick virtual test
+before approving anything."
+
+[SCREEN - DO NOT READ ALOUD: Open simeval/controllers.py and highlight:
+  - Lines 102-114 (smart graph-based backup path picker)
+  - Lines 164-180 (digital-twin virtual copy dry-run)
+  - Lines 211-236 (gated multi-role debate + faster pipelined version)]
+
+>>> SPEAK — ISSA:
+"Here is the main control loop that ties everything together—picking backup
+routes across the network map, cloning the network for a safe virtual test run,
+and triggering the internal debate whenever a decision looks uncertain."
+
+[SCREEN - DO NOT READ ALOUD: Briefly show simeval_mn/run_mn.py (Lines 60-94)
+and src/eval_slm_offline.py (Lines 31-45)]
+
+>>> SPEAK — ISSA:
+"And we also built a realistic virtual-switch testbed and a local GPU testing
+setup so we could measure real-world AI speed and accuracy on our own hardware."
+
+[SCREEN - DO NOT READ ALOUD: Switch to VS Code Terminal and run:
+  python phase6/run_live_demo.py]
+
+>>> SPEAK — ISSA:
+"Now let's run a live demonstration right in the terminal.
+First, watch what happens when we feed a bad AI plan targeting a fake,
+non-existent switch—our safety gate catches it immediately and blocks it, while
+a genuine repair plan passes right through.
+Second, we're running live outage simulations right now using our trained AI
+models. You can see that without management the network stays broken, and basic
+static rules struggle on misconfigurations—while our system recovers cleanly
+with zero invalid actions.
+And at the bottom, it summarizes all 3,960 recorded benchmark runs directly
+from our data. Let's jump back to the slides to look at the full results."
+
+
+--------------------------------------------------------------------------------
+[3:55 - 4:35] SLIDES 6 & 7: MAIN RESULTS, UNSEEN DISASTERS & FASTER VERSION
+[SCREEN: Alt-Tab back to Slide 6, then Slide 7]
+--------------------------------------------------------------------------------
+>>> SPEAK — ISSA:
+"Looking at all 3,960 tests on this slide, the biggest takeaway is safety: our
+three-step gate eliminates 98.8% of invalid actions—dropping them from 8.3% all
+the way down to just 0.1%. Across single link cuts, cyberattacks, routing
+mistakes, and overload cascades, our system recovers 100% of the time—whereas
+traditional fixed rules only fix 20% of routing mistakes. And whenever our AI's
+plan passes the safety gate directly, it recovers 98.5% of outages in under 19
+seconds.
+[SCREEN: Press -> to Slide 7]
+Even better, when we tested 1,440 brand-new disaster scenarios the AI had never
+seen before, the standard fast RL controller dropped down to 71.2% recovery,
+while our system stayed strong at 92.1%. We also built an improved, pipelined
+version that overlaps thinking and virtual testing—pushing unseen-fault
+recovery up to 93.8% while trimming recovery time down to 25 seconds and
+lowering packet loss. Back to Haseeb for our virtual-switch and GPU results."
+
+
+--------------------------------------------------------------------------------
+[4:35 - 5:15] SLIDE 8: REALISTIC VIRTUAL SWITCHES & LOCAL GPU TESTS
+[SCREEN: Press -> to Slide 8]
+--------------------------------------------------------------------------------
+>>> SPEAK — HASEEB:
+"When we moved from simulation to realistic virtual switches across 150 live
+runs, our system achieved 100% recovery in just over 11 seconds—outperforming
+both fixed rules, which dropped to 40%, and the standalone RL controller at
+86.7%.
+We also tested two real open-source AI models on our local AMD GPU—a smaller
+3-billion-parameter model and a larger 7-billion-parameter model. Scaling up to
+the larger model completely wiped out fake-device errors—dropping them from 23%
+all the way to 0% with 100% valid formatting. Interestingly, we also discovered
+that without specialized training, the bigger model becomes overly cautious and
+adds about two seconds of thinking time—which proves why having a fast,
+deterministic safety gate is still essential."
+
+
+--------------------------------------------------------------------------------
+[5:15 - 5:40] SLIDE 9: TAKEAWAYS & SIGN-OFF
+[SCREEN: Press -> to Slide 9]
+--------------------------------------------------------------------------------
+>>> SPEAK — HASEEB:
+"To wrap up: we showed that you can bring AI reasoning into live network
+management safely—cutting invalid commands by 98.8%, recovering over 92% of
+brand-new disasters, and reaching 100% recovery on virtual switches, while our
+pipelined design shows how to keep safety checks fast."
+
+>>> SPEAK — ISSA:
+"All of our code, trained models, data, paper, poster, and standee are openly
+available on our GitHub page shown here. Thank you so much for watching!"
+================================================================================

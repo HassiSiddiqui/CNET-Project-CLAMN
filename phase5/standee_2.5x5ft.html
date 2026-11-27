@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CL-ANM 2.5 ft × 5 ft Research Standee — Phase 5</title>
+<style>
+  @page {
+    size: 762mm 1524mm;
+    margin: 0;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  :root {
+    --navy: #16325C;
+    --navy-dark: #0F2342;
+    --navy-light: #234B82;
+    --tint-blue: #F2F6FC;
+    --border-blue: #C5D4E8;
+    --crimson: #C53030;
+    --crimson-bg: #FFF5F5;
+    --crimson-border: #FEB2B2;
+    --emerald: #1E7E48;
+    --emerald-bg: #F0FFF4;
+    --emerald-border: #9AE6B4;
+    --amber: #D69E2E;
+    --slate-dark: #1A202C;
+    --slate-mid: #4A5568;
+  }
+  html, body {
+    width: 900px;
+    height: 1800px;
+    background: #FFFFFF;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+    color: var(--slate-dark);
+    overflow: hidden;
+  }
+  .standee-canvas {
+    width: 900px;
+    height: 1800px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #FFFFFF;
+    border: 2px solid var(--navy-dark);
+  }
+
+  /* HERO HEADER (Matches CVPR 2025 Vertical Standee Reference Image 5) */
+  .standee-header {
+    background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy) 100%);
+    color: #FFFFFF;
+    padding: 22px 28px 16px 28px;
+    text-align: center;
+    border-bottom: 5px solid var(--amber);
+  }
+  .header-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+  }
+  .fast-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #FFFFFF;
+    letter-spacing: 0.4px;
+  }
+  .conf-tag {
+    background: rgba(214, 158, 46, 0.22);
+    border: 1px solid var(--amber);
+    color: #FBD38D;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 4px;
+  }
+  .standee-header h1 {
+    font-size: 23.5px;
+    font-weight: 800;
+    line-height: 1.24;
+    color: #FFFFFF;
+    margin-bottom: 8px;
+  }
+  .standee-header .authors {
+    font-size: 15px;
+    font-weight: 700;
+    color: #E2E8F0;
+  }
+  .standee-header .affil {
+    font-size: 12.5px;
+    color: #CBD5E0;
+    margin-top: 2px;
+  }
+  .standee-header .venue-line {
+    font-size: 13px;
+    font-weight: 800;
+    color: #FBD38D;
+    margin-top: 7px;
+    letter-spacing: 0.5px;
+  }
+
+  /* BODY CONTAINER */
+  .standee-body {
+    flex: 1;
+    padding: 12px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  /* SECTION BLOCK WITH FULL-WIDTH NAVY BAR (CVPR Reference 5) */
+  .st-section {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .st-bar {
+    background: var(--navy);
+    color: #FFFFFF;
+    text-align: center;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 5px 14px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    border-left: 5px solid var(--amber);
+    border-right: 5px solid var(--amber);
+  }
+
+  .hl-red { color: var(--crimson); font-weight: 700; }
+  .hl-navy { color: var(--navy); font-weight: 700; }
+  .hl-green { color: var(--emerald); font-weight: 700; }
+  .cite-ref {
+    background: #EBF4FF;
+    color: var(--navy);
+    font-weight: 700;
+    padding: 0 5px;
+    border-radius: 3px;
+    border: 1px solid #BEE3F8;
+    font-size: 11.5px;
+  }
+
+  ul.st-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    line-height: 1.36;
+  }
+  ul.st-bullets li {
+    position: relative;
+    padding-left: 16px;
+  }
+  ul.st-bullets li::before {
+    content: "•";
+    position: absolute;
+    left: 2px;
+    color: var(--navy);
+    font-weight: 900;
+    font-size: 15px;
+  }
+
+  /* 3-BOX VISUAL COMPARISON IN BACKGROUND */
+  .comp-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .comp-card {
+    border-radius: 5px;
+    padding: 7px 10px;
+    font-size: 11.8px;
+    line-height: 1.3;
+    text-align: center;
+  }
+  .comp-card.bad {
+    background: var(--crimson-bg);
+    border: 1.5px solid var(--crimson-border);
+  }
+  .comp-card.good {
+    background: var(--emerald-bg);
+    border: 1.5px solid var(--emerald-border);
+  }
+  .comp-card .cc-head {
+    font-size: 12.5px;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 3px;
+  }
+  .comp-card .cc-stat {
+    font-size: 18px;
+    font-weight: 900;
+    display: block;
+    margin: 2px 0;
+  }
+
+  /* FIGURE & TABLE CONTAINERS */
+  .fig-panel {
+    background: #FAFCFF;
+    border: 1.5px solid var(--border-blue);
+    border-radius: 5px;
+    padding: 7px 10px;
+  }
+  .fig-cap {
+    font-size: 11px;
+    line-height: 1.28;
+    color: var(--slate-mid);
+    margin-top: 3px;
+  }
+  .fig-cap strong {
+    color: var(--navy-dark);
+  }
+
+  /* KEY RESULT CALLOUT BANNER (Matches Reference 5 "34.4 Adversarial classification") */
+  .hero-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .hero-kpi-card {
+    background: var(--tint-blue);
+    border: 1.5px solid var(--border-blue);
+    border-left: 6px solid var(--navy);
+    border-radius: 6px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .hero-kpi-card.green {
+    background: var(--emerald-bg);
+    border-color: var(--emerald-border);
+    border-left-color: var(--emerald);
+  }
+  .hero-big-num {
+    font-size: 27px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .hero-kpi-card.green .hero-big-num {
+    color: var(--emerald);
+  }
+  .hero-kpi-desc {
+    font-size: 11.6px;
+    line-height: 1.26;
+    color: var(--slate-dark);
+  }
+  .hero-kpi-desc strong {
+    display: block;
+    font-size: 12.4px;
+    color: var(--navy-dark);
+  }
+
+  /* TABLE */
+  table.st-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+    line-height: 1.28;
+  }
+  table.st-table th {
+    background: var(--tint-blue);
+    color: var(--navy-dark);
+    font-weight: 800;
+    text-align: right;
+    padding: 4px 6px;
+    border-top: 2px solid var(--navy);
+    border-bottom: 1.2px solid var(--navy);
+  }
+  table.st-table th:first-child,
+  table.st-table td:first-child {
+    text-align: left;
+  }
+  table.st-table td {
+    text-align: right;
+    padding: 3.2px 6px;
+    border-bottom: 0.6px solid #E2E8F0;
+  }
+  table.st-table tr.hl-row {
+    background: #EBF8FF;
+    font-weight: 700;
+  }
+  table.st-table tr.hl-green-row {
+    background: #F0FFF4;
+    font-weight: 700;
+  }
+  table.st-table tr:last-child td {
+    border-bottom: 2px solid var(--navy);
+  }
+
+  /* FOOTER CONTACT BAR (Matches CVPR 2025 Standee Reference 5) */
+  .standee-footer {
+    background: var(--navy-dark);
+    color: #FFFFFF;
+    padding: 12px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 4px solid var(--amber);
+  }
+  .footer-left h3 {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #FBD38D;
+    margin-bottom: 3px;
+  }
+  .footer-left p {
+    font-size: 12px;
+    color: #E2E8F0;
+    line-height: 1.35;
+  }
+  .footer-qr {
+    background: #FFFFFF;
+    padding: 5px;
+    border-radius: 5px;
+    width: 74px;
+    height: 74px;
+    flex-shrink: 0;
+  }
+</style>
+</head>
+<body>
+<div class="standee-canvas">
+
+  <!-- ==================== HERO HEADER ==================== -->
+  <header class="standee-header">
+    <div class="header-top-bar" style="justify-content: center; gap: 12px;">
+      <div class="fast-pill">
+        <img src="fast_logo.png" alt="FAST-NUCES Logo" style="width: 44px; height: 44px; object-fit: contain; background: #FFFFFF; border-radius: 50%; padding: 2px;"/>
+        <span style="font-size: 14.5px;">FAST NATIONAL UNIVERSITY OF COMPUTER &amp; EMERGING SCIENCES &bull; ISLAMABAD</span>
+      </div>
+    </div>
+    <h1>Closed-Loop Autonomous Network Management with Language-Model Diagnosis, Verified Execution, and Graph Reinforcement Learning</h1>
+    <div class="authors">Abdul Haseeb Siddiqui (i232654@isb.nu.edu.pk), Issa Sultan (i232596@isb.nu.edu.pk)</div>
+    <div class="affil">Department of Data Science, FAST National University of Computer and Emerging Sciences</div>
+    <div class="venue-line">3,960 Simulation Episodes &bull; 1,440 Unseen-Fault Episodes &bull; 150 Mininet Emulations &bull; AMD Vulkan Hardware</div>
+  </header>
+
+  <!-- ==================== STANDEE VERTICAL BODY ==================== -->
+  <main class="standee-body">
+
+    <!-- 1. BACKGROUND & MOTIVATION -->
+    <section class="st-section">
+      <div class="st-bar">Background &amp; Problem Gap</div>
+      <div class="comp-row">
+        <div class="comp-card bad">
+          <span class="cc-head hl-red">(a) Unguarded LM Planner (B1)</span>
+          <span class="cc-stat hl-red">8.3% Invalid Exec.</span>
+          Hallucinates non-existent ports/devices (<strong>23.0%</strong> on 3B hardware) &amp; applies unsafe rules directly.
+        </div>
+        <div class="comp-card bad">
+          <span class="cc-head hl-red">(b) Unverified Deep RL (B3 DQN)</span>
+          <span class="cc-stat hl-navy">9.7 s MTTR / 0 Gates</span>
+          Fast reaction on seen faults, but acts without formal loop/ACL invariants; drops to <strong>71.2%</strong> on unseen faults.
+        </div>
+        <div class="comp-card good">
+          <span class="cc-head hl-green">(c) Proposed CL-ANM Loop</span>
+          <span class="cc-stat hl-green">0.1% Invalid Exec.</span>
+          Deterministic <i>L</i><sub>1</sub>&rarr;<i>L</i><sub>2</sub>&rarr;<i>L</i><sub>3</sub> verifier removes <strong>98.8%</strong> of invalid actions with 10 s rollback watch.
+        </div>
+      </div>
+      <ul class="st-bullets">
+        <li><span class="hl-red">Language-model hallucinations</span> and <span class="hl-red">unverified RL actions</span> risk catastrophic loops or blackholes on live SDN switches; prior frameworks lack a unified deterministic verification gate (<span class="cite-ref">Figure 1</span>).</li>
+      </ul>
+    </section>
+
+    <!-- 2. CONTRIBUTIONS -->
+    <section class="st-section">
+      <div class="st-bar">Contributions</div>
+      <ul class="st-bullets">
+        <li><span class="hl-red">CL-ANM Closed-Loop Architecture (<span class="cite-ref">Figure 1</span>):</span> Integrates 1 Hz EWMA anomaly detection, localised LM diagnosis with gated 4-role debate, 2-layer GraphSAGE + PPO path scoring, deterministic <i>L</i><sub>1</sub>&rarr;<i>L</i><sub>2</sub>&rarr;<i>L</i><sub>3</sub> verification, and transactional rollback.</li>
+        <li><span class="hl-red">5,550-Episode Evaluation &amp; Hardware Scaling (<span class="cite-ref">Table 1</span>, <span class="cite-ref">Figures 2–3</span>):</span> Benchmarks 11 configurations across <strong>3,960</strong> simulation episodes, <strong>1,440</strong> unseen fault episodes (U1–U4), <strong>150</strong> Mininet / OVS 3.7.1 emulations, and <strong>3B vs. 7B</strong> LMs on AMD Radeon RX 580 Vulkan.</li>
+      </ul>
+    </section>
+
+    <!-- 3. METHOD (LARGE VECTOR ARCHITECTURE DIAGRAM - FIGURE 1) -->
+    <section class="st-section">
+      <div class="st-bar">Proposed Method: CL-ANM Closed-Loop Pipeline</div>
+      <div class="fig-panel">
+        <svg viewBox="0 0 840 245" width="100%" height="225" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="st-arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#16325C"/>
+            </marker>
+            <marker id="st-arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#1E7E48"/>
+            </marker>
+          </defs>
+
+          <!-- ROW 1: STAGES 1, 2, 3 -->
+          <!-- Box 1 -->
+          <rect x="8" y="6" width="252" height="98" rx="5" fill="#F2F6FC" stroke="#16325C" stroke-width="1.6"/>
+          <rect x="8" y="6" width="252" height="22" rx="5" fill="#16325C"/>
+          <text x="134" y="21" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">1. SDN Data Plane &amp; 1 Hz Telemetry</text>
+          <text x="134" y="42" text-anchor="middle" fill="#16325C" font-size="9.2" font-weight="700">OpenFlow 1.3 Switches (T1 Tree, T2 Abilene, T3 Fat-Tree)</text>
+          <text x="134" y="57" text-anchor="middle" fill="#1A202C" font-size="9.6">Polls port byte rates, drop counts, flow tables &amp; queues</text>
+          <rect x="22" y="66" width="224" height="28" rx="3" fill="#FFFFFF" stroke="#8DA6C4"/>
+          <text x="134" y="84" text-anchor="middle" fill="#0F2342" font-size="9.6" font-weight="700">90 s Episodes | Fault Onset T = 20 s | Censored 70 s</text>
+
+          <line x1="260" y1="55" x2="288" y2="55" stroke="#16325C" stroke-width="2.4" marker-end="url(#st-arr)"/>
+
+          <!-- Box 2 -->
+          <rect x="290" y="6" width="252" height="98" rx="5" fill="#F2F6FC" stroke="#16325C" stroke-width="1.6"/>
+          <rect x="290" y="6" width="252" height="22" rx="5" fill="#16325C"/>
+          <text x="416" y="21" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">2. EWMA Anomaly Detector</text>
+          <text x="416" y="42" text-anchor="middle" fill="#C53030" font-size="10.2" font-weight="700">Multi-Window Threshold (α = 0.3, 4 s window)</text>
+          <text x="416" y="57" text-anchor="middle" fill="#1A202C" font-size="9.6">Triggers after ≥ 2 consecutive anomalous polls</text>
+          <rect x="304" y="66" width="224" height="28" rx="3" fill="#FFFFFF" stroke="#8DA6C4"/>
+          <text x="416" y="84" text-anchor="middle" fill="#0F2342" font-size="9.5" font-weight="700">Classifies: Link Fail | DDoS | Misconfig | Overload</text>
+
+          <line x1="542" y1="55" x2="570" y2="55" stroke="#16325C" stroke-width="2.4" marker-end="url(#st-arr)"/>
+
+          <!-- Box 3 -->
+          <rect x="572" y="6" width="260" height="98" rx="5" fill="#F2F6FC" stroke="#16325C" stroke-width="1.6"/>
+          <rect x="572" y="6" width="260" height="22" rx="5" fill="#16325C"/>
+          <text x="702" y="21" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">3. Localised LM &amp; Gated Debate</text>
+          <text x="702" y="41" text-anchor="middle" fill="#16325C" font-size="10" font-weight="700">AMD Vulkan: Llama-3.2-3B / Qwen2.5-Coder-7B</text>
+          <text x="702" y="55" text-anchor="middle" fill="#1E7E48" font-size="9.5" font-weight="700">JSON Plan: reroute | acl_add | config_revert</text>
+          <rect x="584" y="63" width="236" height="33" rx="3" fill="#FFF5F5" stroke="#C53030" stroke-dasharray="3,2"/>
+          <text x="702" y="77" text-anchor="middle" fill="#C53030" font-size="9.4" font-weight="800">Gated 4-Role Debate (Conf &lt; 0.75 or Risk &gt; 0.30)</text>
+          <text x="702" y="90" text-anchor="middle" fill="#1A202C" font-size="8.8">Proposer ↔ Critic ↔ Security ↔ Safety (79%→91% acc)</text>
+
+          <!-- Connector 3 -> 4 -->
+          <path d="M 702 104 L 702 117 L 134 117 L 134 128" fill="none" stroke="#16325C" stroke-width="2.2" marker-end="url(#st-arr)"/>
+
+          <!-- ROW 2: STAGES 4, 5, 6 -->
+          <!-- Box 4 -->
+          <rect x="8" y="130" width="240" height="106" rx="5" fill="#F2F6FC" stroke="#16325C" stroke-width="1.6"/>
+          <rect x="8" y="130" width="240" height="22" rx="5" fill="#16325C"/>
+          <text x="128" y="145" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">4. GraphSAGE + PPO Policy</text>
+          <text x="128" y="165" text-anchor="middle" fill="#16325C" font-size="10" font-weight="700">2-Layer GraphSAGE (MEAN Aggr.)</text>
+          <text x="128" y="180" text-anchor="middle" fill="#1A202C" font-size="9.4">Node dim=4, Hid=16, Path=5, Global=4</text>
+          <rect x="20" y="188" width="216" height="38" rx="3" fill="#FFFFFF" stroke="#8DA6C4"/>
+          <text x="128" y="204" text-anchor="middle" fill="#1E7E48" font-size="9.6" font-weight="800">PPO Scores K = 4 Loop-Free Paths</text>
+          <text x="128" y="218" text-anchor="middle" fill="#4A5568" font-size="8.8">Clip ε=0.2, η=2×10⁻³, Batch=64, 4 epochs</text>
+
+          <line x1="248" y1="183" x2="274" y2="183" stroke="#16325C" stroke-width="2.4" marker-end="url(#st-arr)"/>
+
+          <!-- Box 5 -->
+          <rect x="276" y="130" width="286" height="106" rx="5" fill="#F2F6FC" stroke="#16325C" stroke-width="1.6"/>
+          <rect x="276" y="130" width="286" height="22" rx="5" fill="#16325C"/>
+          <text x="419" y="145" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">5. Deterministic 3-Layer Verifier Gate</text>
+          <rect x="285" y="156" width="268" height="18" rx="2" fill="#F0FFF4" stroke="#1E7E48"/>
+          <text x="419" y="169" text-anchor="middle" fill="#1E7E48" font-size="9.3" font-weight="800">✓ L1: JSON Schema, Action Whitelist &amp; Device Inventory</text>
+          <rect x="285" y="177" width="268" height="18" rx="2" fill="#F0FFF4" stroke="#1E7E48"/>
+          <text x="419" y="190" text-anchor="middle" fill="#1E7E48" font-size="9.3" font-weight="800">✓ L2: DFS Loop-Freedom, No Down Links &amp; Valid ACL</text>
+          <rect x="285" y="198" width="166" height="30" rx="2" fill="#F0FFF4" stroke="#1E7E48"/>
+          <text x="368" y="211" text-anchor="middle" fill="#1E7E48" font-size="9" font-weight="800">✓ L3: Digital-Twin Dry-Run</text>
+          <text x="368" y="223" text-anchor="middle" fill="#1A202C" font-size="8.4">Requires ΔG ≥ 0.01 (σ=0.03)</text>
+          <rect x="456" y="198" width="97" height="30" rx="2" fill="#FFF5F5" stroke="#C53030"/>
+          <text x="504" y="211" text-anchor="middle" fill="#C53030" font-size="8.6" font-weight="800">Fail (≤3 Retries)</text>
+          <text x="504" y="223" text-anchor="middle" fill="#C53030" font-size="8.4">→ B2 Static Rules</text>
+
+          <line x1="562" y1="183" x2="588" y2="183" stroke="#1E7E48" stroke-width="2.4" marker-end="url(#st-arr-g)"/>
+
+          <!-- Box 6 -->
+          <rect x="590" y="130" width="242" height="106" rx="5" fill="#F2F6FC" stroke="#16325C" stroke-width="1.6"/>
+          <rect x="590" y="130" width="242" height="22" rx="5" fill="#16325C"/>
+          <text x="711" y="145" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">6. Execution &amp; 10 s Rollback Watch</text>
+          <text x="711" y="165" text-anchor="middle" fill="#16325C" font-size="9.8" font-weight="700">1. State Snapshot → 2. OpenFlow Flow-Mod</text>
+          <text x="711" y="180" text-anchor="middle" fill="#1A202C" font-size="9.4">3. 10 s Watch: Goodput ≥ 95% or ΔG ≥ 0.02?</text>
+          <rect x="602" y="190" width="104" height="36" rx="3" fill="#F0FFF4" stroke="#1E7E48" stroke-width="1.3"/>
+          <text x="654" y="206" text-anchor="middle" fill="#1E7E48" font-size="9.5" font-weight="800">Yes → Commit</text>
+          <text x="654" y="219" text-anchor="middle" fill="#1A202C" font-size="8.4">98.5% Rec (18.9 s)</text>
+          <rect x="714" y="190" width="106" height="36" rx="3" fill="#FFF5F5" stroke="#C53030" stroke-width="1.3"/>
+          <text x="767" y="206" text-anchor="middle" fill="#C53030" font-size="9.5" font-weight="800">No → Rollback</text>
+          <text x="767" y="219" text-anchor="middle" fill="#1A202C" font-size="8.4">+ B2 Rule Fallback</text>
+        </svg>
+        <div class="fig-cap">
+          <strong>Figure 1:</strong> Redrawn 6-stage CL-ANM architecture (Paper Fig. 1): every LM/RL plan must pass deterministic gates <i>L</i><sub>1</sub>&rarr;<i>L</i><sub>2</sub>&rarr;<i>L</i><sub>3</sub> before OpenFlow execution. Pipelined <strong>CL-ANM-v2</strong> overlaps LM inference with twin state cloning and uses partial rollback (&Delta;<i>G</i> &ge; 0).
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KEY EXPERIMENTAL RESULTS -->
+    <section class="st-section">
+      <div class="st-bar">Key Results: Simulation, Emulation &amp; Hardware Scaling</div>
+
+      <!-- 4 Hero Callout Cards -->
+      <div class="hero-kpi-grid">
+        <div class="hero-kpi-card green">
+          <div class="hero-big-num">8.3% &rarr; 0.1%</div>
+          <div class="hero-kpi-desc">
+            <strong>98.8% Invalid Executions Removed</strong>
+            Deterministic <i>L</i><sub>1</sub>–<i>L</i><sub>3</sub> verification vs. unguarded LM B1 (<span class="cite-ref">Table 1</span>).
+          </div>
+        </div>
+        <div class="hero-kpi-card">
+          <div class="hero-big-num">98.5% / 18.9 s</div>
+          <div class="hero-kpi-desc">
+            <strong>Committed LM/RL Plan Recovery &amp; MTTR</strong>
+            55.8% committed episodes (3.6% loss); 87.5% / 26.6 s pooled (<span class="cite-ref">Table 1</span>).
+          </div>
+        </div>
+        <div class="hero-kpi-card green">
+          <div class="hero-big-num">100% / 11.3 s</div>
+          <div class="hero-kpi-desc">
+            <strong>Mininet / OVS 3.7.1 Emulation Recovery</strong>
+            Outperforms B2 static rules (40.0%, 44.3 s); &rho; = 0.763 (<span class="cite-ref">Figure 2</span>).
+          </div>
+        </div>
+        <div class="hero-kpi-card">
+          <div class="hero-big-num">23.0% &rarr; 0.0%</div>
+          <div class="hero-kpi-desc">
+            <strong>3B &rarr; 7B Hallucination Reduction</strong>
+            Qwen2.5-7B on AMD RX 580 Vulkan (+2,002 ms latency; <span class="cite-ref">Figure 3</span>).
+          </div>
+        </div>
+      </div>
+
+      <!-- Table 1: Core Benchmark & Emulation Summary -->
+      <div class="fig-panel">
+        <div class="fig-cap" style="margin-top: 0; margin-bottom: 3px;">
+          <strong>Table 1:</strong> Pooled simulation benchmark (3,960 eps), held-out unseen faults (1,440 eps), and Mininet emulation (150 eps) summary (Paper Tables 2, 4, 5, 6).
+        </div>
+        <table class="st-table">
+          <thead>
+            <tr>
+              <th>Controller Configuration</th>
+              <th>Sim Rec (%)</th>
+              <th>Sim MTTR (s)</th>
+              <th>Loss (%)</th>
+              <th>Invalid Exec (%)</th>
+              <th>Fallback (%)</th>
+              <th>Unseen Rec / MTTR</th>
+              <th>Mininet Rec / MTTR</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>B0 Unmanaged Baseline</td>
+              <td>7.8 [5.3, 10.8]</td><td>64.9 [63.1, 66.6]</td><td>36.6</td><td>--</td><td>0</td><td>0.0% / 70.0 s</td><td>10.0% / 63.5 s</td>
+            </tr>
+            <tr>
+              <td>B1 Zero-shot LM (Unguarded)</td>
+              <td>95.6 [93.3, 97.5]</td><td>13.3 [12.1, 14.8]</td><td>3.7</td><td class="hl-red">8.3%</td><td>0</td><td>94.2% / 16.1 s</td><td>100.0% / 7.8 s</td>
+            </tr>
+            <tr>
+              <td>B2 Static Deterministic Rules</td>
+              <td>79.2 [74.7, 83.3]</td><td>19.9 [17.3, 22.6]</td><td>7.4</td><td>--</td><td>0</td><td>82.1% / 17.7 s</td><td class="hl-red">40.0% / 44.3 s</td>
+            </tr>
+            <tr>
+              <td>B3 Single-Agent DQN</td>
+              <td>95.6 [93.3, 97.5]</td><td>9.7 [8.4, 11.0]</td><td>2.8</td><td>--</td><td>0</td><td class="hl-red">71.2% / 25.9 s</td><td>86.7% / 14.7 s</td>
+            </tr>
+            <tr class="hl-row">
+              <td>CL-ANM (FULL) [A1 No-Ver: 6.3% Inv]</td>
+              <td>87.5 [84.2, 90.8]</td><td>26.6 [24.7, 28.6]</td><td>8.7</td><td class="hl-green">0.1%</td><td>44.2%</td><td>92.1% / 26.4 s</td><td class="hl-green">100.0% / 11.3 s</td>
+            </tr>
+            <tr class="hl-green-row">
+              <td>CL-ANM-v2 (Pipelined Post-Hoc)</td>
+              <td>86.7</td><td>25.0 [22.9, 27.2]</td><td>8.0</td><td class="hl-green">0.2%</td><td>41.9%</td><td class="hl-green">93.8% / 23.2 s</td><td>-- (p95: 145.2 ms)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Figures 2 & 3 Side-by-Side -->
+      <div style="display: grid; grid-template-columns: 1.08fr 1fr; gap: 10px;">
+        <!-- Figure 2 -->
+        <div class="fig-panel">
+          <svg viewBox="0 0 420 132" width="100%" height="122" xmlns="http://www.w3.org/2000/svg">
+            <text x="210" y="10" text-anchor="middle" fill="#16325C" font-size="10" font-weight="800">Scenario S1–S5, Unseen U1–U4 &amp; Mininet Recovery (%)</text>
+            <line x1="28" y1="24" x2="28" y2="102" stroke="#4A5568" stroke-width="1"/>
+            <line x1="28" y1="102" x2="412" y2="102" stroke="#4A5568" stroke-width="1"/>
+            <text x="24" y="28" text-anchor="end" font-size="8" fill="#4A5568">100</text>
+            <text x="24" y="64" text-anchor="end" font-size="8" fill="#4A5568">50</text>
+            <text x="24" y="102" text-anchor="end" font-size="8" fill="#4A5568">0</text>
+
+            <!-- S1-S4: 100% FULL vs 20% B2 on S3 -->
+            <rect x="38" y="24" width="22" height="78" fill="#16325C"/>
+            <text x="49" y="21" text-anchor="middle" font-size="7.8" font-weight="800" fill="#16325C">100%</text>
+            <text x="49" y="113" text-anchor="middle" font-size="8.2" font-weight="700">S1–S4</text>
+
+            <!-- S3 B2 vs FULL -->
+            <rect x="74" y="86" width="12" height="16" fill="#718096"/>
+            <rect x="87" y="24" width="12" height="78" fill="#1E7E48"/>
+            <text x="80" y="83" text-anchor="middle" font-size="7.5" font-weight="800" fill="#C53030">20%</text>
+            <text x="86" y="113" text-anchor="middle" font-size="8.2" font-weight="700">S3 B2/CL</text>
+
+            <!-- S5 Compound: 25% FULL vs 36.7% A2 -->
+            <rect x="116" y="82" width="12" height="20" fill="#C53030"/>
+            <rect x="129" y="73" width="12" height="29" fill="#D69E2E"/>
+            <text x="122" y="79" text-anchor="middle" font-size="7.5" font-weight="800" fill="#C53030">25%</text>
+            <text x="128" y="113" text-anchor="middle" font-size="8.2" font-weight="700">S5 / A2</text>
+
+            <!-- U1 & U2: 100% -->
+            <rect x="158" y="24" width="22" height="78" fill="#16325C"/>
+            <text x="169" y="21" text-anchor="middle" font-size="7.8" font-weight="800" fill="#16325C">100%</text>
+            <text x="169" y="113" text-anchor="middle" font-size="8.2" font-weight="700">U1–U2</text>
+
+            <!-- U3: 93.3% -->
+            <rect x="194" y="29" width="20" height="73" fill="#234B82"/>
+            <text x="204" y="26" text-anchor="middle" font-size="7.8" font-weight="800" fill="#234B82">93.3%</text>
+            <text x="204" y="113" text-anchor="middle" font-size="8.2" font-weight="700">U3</text>
+
+            <!-- U4: 75.0% -->
+            <rect x="228" y="43" width="20" height="59" fill="#2B6CB0"/>
+            <text x="238" y="40" text-anchor="middle" font-size="7.8" font-weight="800" fill="#2B6CB0">75.0%</text>
+            <text x="238" y="113" text-anchor="middle" font-size="8.2" font-weight="700">U4</text>
+
+            <!-- Unseen Pooled: B3 71.2% vs v2 93.8% -->
+            <rect x="264" y="46" width="12" height="56" fill="#D69E2E"/>
+            <rect x="277" y="29" width="12" height="73" fill="#1E7E48"/>
+            <text x="283" y="26" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1E7E48">93.8%</text>
+            <text x="276" y="113" text-anchor="middle" font-size="8.2" font-weight="700">U-Pool</text>
+
+            <!-- Mininet: B2 40%, B3 86.7%, FULL 100% -->
+            <rect x="312" y="71" width="14" height="31" fill="#C53030"/>
+            <text x="319" y="68" text-anchor="middle" font-size="7.5" font-weight="800" fill="#C53030">40%</text>
+            <text x="319" y="113" text-anchor="middle" font-size="8" font-weight="700">MN-B2</text>
+
+            <rect x="344" y="34" width="14" height="68" fill="#D69E2E"/>
+            <text x="351" y="31" text-anchor="middle" font-size="7.5" font-weight="800" fill="#B7791F">86.7%</text>
+            <text x="351" y="113" text-anchor="middle" font-size="8" font-weight="700">MN-B3</text>
+
+            <rect x="378" y="24" width="18" height="78" fill="#1E7E48"/>
+            <text x="387" y="21" text-anchor="middle" font-size="7.8" font-weight="800" fill="#1E7E48">100%</text>
+            <text x="387" y="113" text-anchor="middle" font-size="8" font-weight="800" fill="#1E7E48">MN-CL</text>
+
+            <text x="210" y="127" text-anchor="middle" font-size="8" fill="#4A5568">Ablations: A2 (no debate) 3.5 calls/ep; A4 (no rollback) 19.4 s MTTR; A3/A5/A6 p = 0.28, 1.0, 1.0</text>
+          </svg>
+          <div class="fig-cap">
+            <strong>Figure 2:</strong> Recovery breakdown across S1–S5, unseen U1–U4, and Mininet (Paper Figs. 4, 7, 9).
+          </div>
+        </div>
+
+        <!-- Figure 3: 3B vs 7B LM Scaling -->
+        <div class="fig-panel">
+          <svg viewBox="0 0 390 132" width="100%" height="122" xmlns="http://www.w3.org/2000/svg">
+            <text x="195" y="10" text-anchor="middle" fill="#16325C" font-size="10" font-weight="800">AMD RX 580 Vulkan: Llama-3.2-3B vs. Qwen2.5-7B</text>
+            <line x1="26" y1="24" x2="26" y2="100" stroke="#4A5568" stroke-width="1"/>
+            <line x1="26" y1="100" x2="380" y2="100" stroke="#4A5568" stroke-width="1"/>
+            <text x="22" y="28" text-anchor="end" font-size="8" fill="#4A5568">100</text>
+            <text x="22" y="63" text-anchor="end" font-size="8" fill="#4A5568">50</text>
+            <text x="22" y="100" text-anchor="end" font-size="8" fill="#4A5568">0</text>
+
+            <!-- Syntax: 92.3 vs 100 -->
+            <rect x="38" y="30" width="14" height="70" fill="#3B82F6"/>
+            <rect x="54" y="24" width="14" height="76" fill="#48BB78"/>
+            <text x="45" y="27" text-anchor="middle" font-size="7.2">92.3</text>
+            <text x="61" y="21" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1E7E48">100</text>
+            <text x="53" y="111" text-anchor="middle" font-size="8" font-weight="700">Syntax</text>
+
+            <!-- Schema: 92.3 vs 98.0 -->
+            <rect x="108" y="30" width="14" height="70" fill="#3B82F6"/>
+            <rect x="124" y="26" width="14" height="74" fill="#48BB78"/>
+            <text x="115" y="27" text-anchor="middle" font-size="7.2">92.3</text>
+            <text x="131" y="23" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1E7E48">98.0</text>
+            <text x="123" y="111" text-anchor="middle" font-size="8" font-weight="700">Schema</text>
+
+            <!-- p_diag: 46.9 vs 18.7 -->
+            <rect x="178" y="62" width="14" height="38" fill="#3B82F6"/>
+            <rect x="194" y="85" width="14" height="15" fill="#C53030"/>
+            <text x="185" y="59" text-anchor="middle" font-size="7.2" font-weight="700">46.9</text>
+            <text x="201" y="82" text-anchor="middle" font-size="7.2" font-weight="800" fill="#C53030">18.7</text>
+            <text x="193" y="111" text-anchor="middle" font-size="8" font-weight="700">p_diag</text>
+
+            <!-- p_hal: 23.0 vs 0.0 -->
+            <rect x="248" y="81" width="14" height="19" fill="#3B82F6"/>
+            <rect x="264" y="99" width="14" height="1" fill="#1E7E48"/>
+            <text x="255" y="78" text-anchor="middle" font-size="7.2" font-weight="700" fill="#C53030">23.0</text>
+            <text x="271" y="96" text-anchor="middle" font-size="7.5" font-weight="800" fill="#1E7E48">0.0%</text>
+            <text x="263" y="111" text-anchor="middle" font-size="8" font-weight="700">p_hal</text>
+
+            <!-- Reject: 37.9 vs 77.8 -->
+            <rect x="318" y="70" width="14" height="30" fill="#3B82F6"/>
+            <rect x="334" y="38" width="14" height="62" fill="#48BB78"/>
+            <text x="325" y="67" text-anchor="middle" font-size="7.2">37.9</text>
+            <text x="341" y="35" text-anchor="middle" font-size="7.2" font-weight="800" fill="#1E7E48">77.8</text>
+            <text x="333" y="111" text-anchor="middle" font-size="8" font-weight="700">Reject</text>
+
+            <rect x="36" y="119" width="8" height="7" fill="#3B82F6"/>
+            <text x="47" y="126" font-size="7.8">3B (4,162.2 ms, 2.0 GB)</text>
+            <rect x="195" y="119" width="8" height="7" fill="#48BB78"/>
+            <text x="206" y="126" font-size="7.8" font-weight="700">7B (6,164.0 ms, +2,002 ms)</text>
+          </svg>
+          <div class="fig-cap">
+            <strong>Figure 3:</strong> Offline LM scaling (100 traces; Paper Table 7, Fig. 10): 7B reaches 0.0% hallucinations but over-refuses.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CONCLUSION & LIMITATIONS -->
+    <section class="st-section">
+      <div class="st-bar">Conclusion, Limitations &amp; Future Work</div>
+      <ul class="st-bullets">
+        <li><span class="hl-navy">Verification Safety vs. Cascade Speed:</span> Deterministic <i>L</i><sub>1</sub>–<i>L</i><sub>3</sub> verification removes <strong>98.8%</strong> of invalid executions (recovery rises <strong>0.81 &rarr; 0.93</strong> at <i>p</i><sub>hal</sub> = 0.30, Paper Fig. 6), while serial latency limits S5 compound cascades (8 s window) to <strong>25.0%</strong> recovery (2.35 links lost).</li>
+        <li><span class="hl-navy">Component &amp; Scaling Findings:</span> Debate, GraphSAGE, and rollback add overhead without pooled recovery gains; pipelined <strong>CL-ANM-v2</strong> lowers MTTR to <strong>25.0 s</strong>; scaling 3B&rarr;7B without fine-tuning trades hallucinations for conservative refusals.</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER CONTACT BAR ==================== -->
+  <footer class="standee-footer">
+    <div class="footer-left">
+      <h3>CONTACT &amp; OPEN-SOURCE REPOSITORY</h3>
+      <p>
+        Scan QR for full paper, simulator, Mininet scripts &amp; raw CSV logs: <strong>github.com/HassiSiddiqui/CNET-Project-CLAMN</strong><br>
+        Correspondence: <strong>i232654@isb.nu.edu.pk</strong> (Abdul Haseeb Siddiqui) &nbsp;|&nbsp; <strong>i232596@isb.nu.edu.pk</strong> (Issa Sultan)
+      </p>
+    </div>
+    <div class="footer-qr">
+      <svg viewBox="0 0 29 29" width="64" height="64" shape-rendering="crispEdges">
+        <rect width="29" height="29" fill="#FFFFFF"/>
+        <path d="M1,1 h7 v7 h-7 z M2,2 v5 h5 v-5 z M3,3 h3 v3 h-3 z
+                 M21,1 h7 v7 h-7 z M22,2 v5 h5 v-5 z M23,3 h3 v3 h-3 z
+                 M1,21 h7 v7 h-7 z M2,22 v5 h5 v-5 z M3,23 h3 v3 h-3 z
+                 M10,1 h2 v2 h-2 z M14,1 h3 v1 h-3 z M18,2 h2 v2 h-2 z
+                 M9,4 h2 v2 h-2 z M12,3 h4 v2 h-4 z M17,5 h3 v2 h-3 z
+                 M10,7 h3 v2 h-3 z M15,7 h2 v3 h-2 z M19,8 h1 v2 h-1 z
+                 M1,10 h3 v2 h-3 z M6,9 h2 v3 h-2 z M11,11 h3 v2 h-3 z
+                 M16,11 h4 v2 h-4 z M22,10 h3 v2 h-3 z M26,11 h2 v3 h-2 z
+                 M2,14 h2 v3 h-2 z M5,13 h4 v2 h-4 z M10,14 h2 v2 h-2 z
+                 M14,13 h3 v3 h-3 z M19,14 h3 v2 h-3 z M24,13 h2 v3 h-2 z
+                 M1,18 h2 v2 h-2 z M4,17 h3 v2 h-3 z M9,17 h4 v2 h-4 z
+                 M15,18 h2 v2 h-2 z M18,17 h4 v3 h-4 z M24,18 h4 v2 h-4 z
+                 M20,20 h5 v5 h-5 z M21,21 v3 h3 v-3 z M22,22 h1 v1 h-1 z
+                 M10,21 h2 v3 h-2 z M13,22 h4 v2 h-4 z M18,23 h1 v4 h-1 z
+                 M9,25 h3 v3 h-3 z M14,25 h3 v2 h-3 z M26,22 h2 v5 h-2 z" fill="#16325C"/>
+      </svg>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
